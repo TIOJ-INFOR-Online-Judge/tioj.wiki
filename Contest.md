@@ -4,9 +4,9 @@ In TIOJ, each contest has a normal contest page and a Single Contest page. To ac
 - Only registered users and *contest users* (contest-specific batch-generated users that cannot login to the main website) of the contest can login.
     - If the name of a contest user clashes with a registered user, the registered user won't be able to log in to the Single Contest page. A warning will be displayed next to the user's profile on the **Users & Registrations** page.
 
-The Single Contest page is designed to be easily proxied by a webserver such as NGINX or Apache, allowing one to easily setup a standalone website for any given contest. This can be useful in competition settings, where the primary website can serve as an internal platform (and can be protected by a firewall), and the proxied Single Contest page can be made public for contestants' access.
+The Single Contest page is designed to be easily reverse-proxied by a webserver such as NGINX or Apache, allowing one to easily setup a standalone website for any given contest. This can be useful in competition settings, where the primary website can serve as an internal platform (and can be protected by a firewall), and the proxied Single Contest page can be made public for contestants' access.
 
-Here is an example NGINX configuration to proxy the Single Contest page of contest #42 to `http://localhost:30080`:
+Here is an example NGINX configuration to reverse-proxy the Single Contest page of contest #42 to `http://localhost:30080`:
 
 ```
 server {
@@ -18,6 +18,7 @@ server {
     root /home/tioj/tioj/public;
   }
   location / { # proxy
+    # assuming the main website is http://127.0.0.1
     proxy_pass http://127.0.0.1/single_contest/42/; # contest ID
     proxy_redirect ~/single_contest/42/(.*)$ /$1;   # contest ID
     proxy_redirect ~/single_contest/42$ /;          # contest ID
