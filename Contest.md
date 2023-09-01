@@ -6,7 +6,7 @@ In TIOJ, each contest has a normal contest page and a Single Contest page. To ac
 
 The Single Contest page is designed to be easily proxied by a webserver such as NGINX or Apache, allowing one to easily setup a standalone website for any given contest. This can be useful in competition settings, where the primary website can serve as an internal platform (and can be protected by a firewall), and the proxied Single Contest page can be made public for contestants' access.
 
-Here is an example NGINX configuration to proxy the Single Contest page of contest #42 to `http://127.0.0.1:30080`:
+Here is an example NGINX configuration to proxy the Single Contest page of contest #42 to `http://localhost:30080`:
 
 ```
 server {
