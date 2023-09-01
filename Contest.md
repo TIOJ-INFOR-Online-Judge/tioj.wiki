@@ -40,4 +40,4 @@ server {
 }
 ```
 
-Proxy any contest by changing the `42` in the lines marked `# contest ID`.
+Proxy any contest by changing the `42` to the real contest ID in the lines marked `# contest ID`. The contest ID can be obtained from the URL (`http://example.com/contest/42`).
