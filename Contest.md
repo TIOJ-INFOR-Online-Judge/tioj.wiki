@@ -4,7 +4,7 @@ There are three scoring modes to choose from, which determines how the scores an
 
 - IOI style: The users are ranked by their total score across all problems. The score of a problem is determined by selecting the highest score among all submissions.
 - New IOI style: Same as IOI style, but the score of a problem is calculated by summing the subtask scores, where the score of a subtask is also determined by selecting the highest score among all submissions. In other words, it takes the "union" of the highest-scoring submissions by subtasks.
-- ACM style: The users are ranked by (number of AC problems, -penalty, -time of the first AC in the last accepted problem). Only the verdicts matter, and the scores are not considered in the ranking.
+- ACM style: The users are ranked by (number of solved problems, -penalty, -time of the first AC in the last accepted problem). The penalty is calculated by the sum of (floor(duration after the contest start of the first AC submission in minutes) + 20 * number of non-CE submissions before the first AC submission) among each solved problems. Only the verdicts matter, and the scores are not considered.
 
 The scoring mode can be changed at any time and the dashboard will update accordingly. No rejudge is needed.
 
