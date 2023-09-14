@@ -1,3 +1,15 @@
+## Scoring Modes
+
+There are three scoring modes to choose from, which determines how the scores and rankings on the dashboard is calculated:
+
+- IOI style: The users are ranked by their total score across all problems. The score of a problem is determined by selecting the highest score among all submissions.
+- New IOI style: Same as IOI style, but the score of a problem is calculated by summing the subtask scores, where the score of a subtask is also determined by selecting the highest score among all submissions. In other words, it takes the "union" of the highest-scoring submissions by subtasks.
+- ACM style: The users are ranked by (number of AC problems, -penalty, -time of the first AC in the last accepted problem). Only the verdicts matter, and the scores are not considered in the ranking.
+
+The scoring mode can be changed at any time and the dashboard will update accordingly. No rejudge is needed.
+
+## The Single Contest Page
+
 In TIOJ, each contest has a normal contest page and a Single Contest page. To access the Single Contest page, click the **Go to Single Contest page** button on the contest's index page. The Single Contest page differs from the normal contest page in several ways:
 
 - Each Single Contest page uses independent user sessions. That is, the login status within the current Single Contest page remains unaffected by any login/logout activities on the main website or on other Single Contest pages.
@@ -12,10 +24,10 @@ Here is an example NGINX configuration to reverse-proxy the Single Contest page 
 server {
   listen 30080;
   server_name localhost;
-  location ~ ^/(assets|fonts|images|robots.txt) {
+  location ~ ^/(assets|fonts|images|static|robots.txt) {
     # static files required for the website to work
     # if other assets is used in the contest, modify the pattern above accordingly
-    root /home/tioj/tioj/public;
+    root /home/tioj/tioj/public; # modify according to the installation path of the website
   }
   location / { # proxy
     # assuming the main website is http://127.0.0.1
@@ -42,3 +54,5 @@ server {
 ```
 
 One should change the `42` to the real contest ID in the lines marked `# contest ID`. The contest ID can be obtained from the URL (`http://example.com/contest/42`).
+
+The `root /home/tioj/tioj/public;` line should be updated according to the installation path. If Docker is used, the default directory is `/srv/tioj/public`.
