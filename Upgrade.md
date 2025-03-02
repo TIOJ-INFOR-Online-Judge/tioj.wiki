@@ -43,13 +43,13 @@ rvm alias create default [version]
 rvm use [version]
 bundle install # should be run in the `tioj` repo
 ```
-After upgrading Ruby, follow the next section to re-install NGINX.
+After upgrading Ruby, follow the next section to re-install NGINX. Also, you can optionally remove the old Ruby version using `rvm uninstall [old-version]`.
 
 ### Upgrade NGINX
 
 Run the following command to upgrade or reinstall NGINX:
 ```bash
-passenger-install-nginx-module --force-colors --auto --auto-download --languages ruby
+rvmsudo passenger-install-nginx-module --force-colors --auto --auto-download --languages ruby
 ```
 The command will output something like this at the end:
 ```
