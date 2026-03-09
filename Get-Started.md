@@ -10,7 +10,7 @@ This method will install TIOJ and its judge client into Docker containers.
 
 1. Install `docker-compose` and setup `.env` using the format of `.env.example`.
     - The `SMTP_*` and `MAIL_*` variables are only added if password recovery function is needed. Without them, the function is automatically disabled.
-2. `docker-compose up -d` and enjoy TIOJ on port 4000.
+2. `docker compose up -d` and enjoy TIOJ on port 4000.
 
 ### Installation script
 
