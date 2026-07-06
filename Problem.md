@@ -35,7 +35,7 @@ TIOJ supports multiple special judge modes:
 - [Default compare](#default-compare): Supports basic text comparison and floating-point number comparison with a fixed tolerance.
 - [Old-style special judge](#old-style-special-judge): A basic special judge format with an easy input/output format for common special judge functionalities.
 - [New-style special judge](#new-style-special-judge): The most flexible special judge mode, supporting comprehensive information and powerful result override mechanics.
-- [Polygon-style special judge](#polygon-style-special-judge): A special judge mode compatible with native [testlib](https://github.com/MikeMirzayanov/testlib/tree/6daa79fdc9c2b113be8d40f828e3dc81e67ce33d) / Polygon checkers.
+- [Polygon-style special judge](#polygon-style-special-judge): A special judge mode compatible with native [testlib](https://github.com/MikeMirzayanov/testlib/tree/1e4e8a24c79c6bad3becbdb5a332ffc352b7d5dd) / Polygon checkers.
 - [Kattis-style special judge](#kattis-style-special-judge): A special judge mode compatible with the basic functionalities of the [Kattis Problem Package Format](https://www.kattis.com/problem-package-format/spec/2025-09.html#output-validator).
 
 ### Common Notes: Special Judge Program
@@ -45,7 +45,7 @@ All special judge modes except for Default Compare require a special judge progr
 For all special judge modes, a `TMPDIR` environment variable will be set to a temporary directory that can be used to store any temporary files needed during judging. The files within it will be kept across all stages in multi-stage problems with "Invoke special judge between stages" enabled, and thus can be used to pass information between stages.
 
 For C++ special judge programs, the following headers will be available:
-- `#include "testlib.h"`: The unmodified [testlib](https://github.com/MikeMirzayanov/testlib/tree/6daa79fdc9c2b113be8d40f828e3dc81e67ce33d) header file. Only compatible with Polygon-style special judge.
+- `#include "testlib.h"`: The unmodified [testlib](https://github.com/MikeMirzayanov/testlib/tree/1e4e8a24c79c6bad3becbdb5a332ffc352b7d5dd) header file. Only compatible with Polygon-style special judge.
 - `#include "testlib_tioj.h"`: A modified version of testlib compatible with New-style, Old-style, and Polygon-style special judge modes. It provides the same API as the original testlib.
     - **Note**: Both `testlib.h` and `testlib_tioj.h` support partial scoring and verdict / time / memory overriding in supported special judge modes. See [Polygon-style Special Judge](#polygon-style-special-judge) for details.
 - `#include "validate.h"`: The validation helper from the [Kattis Problem Tools repository](https://github.com/Kattis/problemtools/blob/v1.20260620/examples/different/output_validators/different_validator/validate.h). Only compatible with Kattis-style special judge.
