@@ -6,7 +6,7 @@ TIOJ provides a flexible problem setting and configuration system, allowing prob
 
 The judging process in TIOJ can be separated into 3 stages:
 
-- **Compilation stage:** All programs needed for judging are compiled, including the user's program, the special judge program, and the custom summary program. Errors in this stage will result in a CE or JCE verdict, and the Execution & Scoring stage will be skipped.
+- **Compilation stage:** All programs needed for judging are compiled, including the user's program, the special judge program, and the custom summary program. Errors in this stage will result in a CE or JCE verdict, and the Execution & Scoring stage will be skipped (but the Summary stage still runs).
 - **Execution & Scoring stage:** The user's program and the special judge program are executed on the testdata, with optional multi-stage execution. This determines the per-testdata score and verdict.
 - **Summary stage:** The per-testdata scores and verdicts are aggregated into the final submission score and verdict.
 
