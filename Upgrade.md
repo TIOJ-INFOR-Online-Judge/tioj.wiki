@@ -36,24 +36,22 @@ Run `bundle install` in the `tioj` repo.
 
 ### Upgrade Ruby
 
-Run the following commands to upgrade Ruby using RVM:
+Run the following commands to upgrade Ruby using Mise:
 ```bash
-rvm install [version]
-rvm alias create default [version]
-rvm use [version]
+mise use -g ruby@[version]
 bundle install # should be run in the `tioj` repo
 ```
-After upgrading Ruby, follow the next section to re-install NGINX. Also, you can optionally remove the old Ruby version using `rvm uninstall [old-version]`.
+After upgrading Ruby, follow the next section to re-install NGINX. You can optionally remove the old Ruby version using `mise uninstall ruby@[old-version]`.
 
 ### Upgrade NGINX
 
 Run the following command to upgrade or reinstall NGINX:
 ```bash
-rvmsudo passenger-install-nginx-module --force-colors --auto --auto-download --languages ruby
+sudo env "PATH=$PATH" "HOME=$HOME" passenger-install-nginx-module --force-colors --auto --auto-download --languages ruby
 ```
 The command will output something like this at the end:
 ```
-passenger_root /home/tioj/.rvm/gems/ruby-[version]/gems/passenger-[version];
-passenger_ruby /home/tioj/.rvm/gems/ruby-[version]/wrappers/ruby;
+passenger_root /home/tioj/.local/share/mise/installs/ruby/[version]/lib/ruby/gems/[version]/gems/passenger-[version];
+passenger_ruby /home/tioj/.local/share/mise/installs/ruby/[version]/bin/ruby;
 ```
 Use these to replace the similar two lines in `/opt/nginx/conf/nginx.conf`.
