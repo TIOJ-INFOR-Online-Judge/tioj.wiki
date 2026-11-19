@@ -39,9 +39,6 @@ server {
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto http;
   }
-  location /mathjax { # MathJax is served through Rails
-    proxy_pass http://127.0.0.1;
-  }
   location /cable { # ActionCable
     proxy_pass http://127.0.0.1;
     proxy_http_version 1.1;
